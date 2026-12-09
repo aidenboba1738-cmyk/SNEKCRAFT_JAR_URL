@@ -32,7 +32,7 @@ public class ReticRenderer extends MobRenderer<ReticulatedPythonEntity, ReticMod
 
     @Override
     protected void scale(ReticulatedPythonEntity entity, PoseStack poseStack, float partialTick) {
-        float s = entity.isBaby() ? 0.3F : 0.55F;
+        float s = entity.isBaby() ? 0.35F : 0.7F;
         poseStack.scale(s, s, s);
     }
 }
