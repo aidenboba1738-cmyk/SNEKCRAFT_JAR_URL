@@ -128,6 +128,6 @@ public class ReticulatedPythonEntity extends SnakeBase {
     public static boolean checkReticSpawnRules(EntityType<ReticulatedPythonEntity> type, ServerLevelAccessor level,
                                                MobSpawnType reason, BlockPos pos, RandomSource random) {
         BlockState below = level.getBlockState(pos.below());
-        return below.is(BlockTags.ANIMALS_SPAWNABLE) || below.is(BlockTags.DIRT) || below.is(BlockTags.SAND);
+        return below.is(BlockTags.DIRT) || below.is(BlockTags.SAND);
     }
 }
