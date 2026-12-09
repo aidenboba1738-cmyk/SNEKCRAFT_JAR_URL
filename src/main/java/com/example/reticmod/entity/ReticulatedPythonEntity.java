@@ -23,8 +23,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Parrot;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.item.ItemStack;
@@ -70,7 +72,15 @@ public class ReticulatedPythonEntity extends SnakeBase {
         this.goalSelector.addGoal(4, new TemptGoal(this, 1.1D, FOOD, false));
         // adults ambush small prey
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false,
-                e -> !this.isBaby() && (e instanceof Chicken || e instanceof Rabbit || e instanceof Pig)));
+                e -> !this.isBaby() && isPrey(e)));
+    }
+
+    /** Animals a retic hunts and swallows whole: chickens, rabbits, pigs, bats and wild (untamed) parrots. */
+    public static boolean isPrey(LivingEntity e) {
+        if (e instanceof Parrot parrot) {
+            return !parrot.isTame();
+        }
+        return e instanceof Chicken || e instanceof Rabbit || e instanceof Pig || e instanceof Bat;
     }
 
     @Override
