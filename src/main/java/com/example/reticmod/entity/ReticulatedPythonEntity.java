@@ -17,6 +17,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -41,10 +42,17 @@ import net.minecraftforge.registries.ForgeRegistries;
  * a constricting bite and prey hunting.
  */
 public class ReticulatedPythonEntity extends SnakeBase {
+    // Wide, low hitbox so the snake is easy to hit; the model is shifted so the head sits at its front edge.
+    private static final EntityDimensions BODY_SIZE = EntityDimensions.scalable(1.4f, 0.6f);
     private static final Ingredient FOOD = Ingredient.of(Items.CHICKEN, Items.RABBIT, Items.PORKCHOP);
 
     public ReticulatedPythonEntity(EntityType<? extends Animal> type, Level level) {
-        super(type, level, EntityDimensions.scalable(1.0f, 0.5f));
+        super(type, level, BODY_SIZE);
+    }
+
+    @Override
+    public EntityDimensions getDimensions(Pose pose) {
+        return this.isBaby() ? BODY_SIZE.scale(0.5F) : BODY_SIZE;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -116,7 +124,7 @@ public class ReticulatedPythonEntity extends SnakeBase {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, tag);
         int color = 0;
         int pattern = 0;
-                if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION
+        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION
                 || reason == MobSpawnType.SPAWN_EGG) {
             color = ReticGenetics.wildColor(this.random::nextInt);
             pattern = ReticGenetics.wildPattern(this.random::nextInt);
