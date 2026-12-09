@@ -1,3 +1,6 @@
+# Builds the mod jar on every push. Snekcraft is All Rights Reserved, so its jar is NOT
+# stored in the repo: add a repository secret named SNEKCRAFT_JAR_URL containing the
+# direct download link of the Snekcraft 1.20.1 Forge file from its Modrinth page.
 name: build
 on: [push, workflow_dispatch]
 jobs:
@@ -9,6 +12,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Generate textures
+        run: |
+          pip install pillow
+          python tools/gen_textures.py
       - name: Fetch Snekcraft
         env:
           SNEKCRAFT_JAR_URL: ${{ secrets.SNEKCRAFT_JAR_URL }}
