@@ -26,7 +26,7 @@ public class ReticRegistry {
 
     public static final RegistryObject<EntityType<ReticulatedPythonEntity>> RETIC = ENTITIES.register("reticulated_python",
             () -> EntityType.Builder.<ReticulatedPythonEntity>of(ReticulatedPythonEntity::new, MobCategory.CREATURE)
-                    .sized(1.0f, 0.5f)
+                    .sized(1.4f, 0.6f)
                     .clientTrackingRange(8)
                     .build(new ResourceLocation(ReticMod.MODID, "reticulated_python").toString()));
 
