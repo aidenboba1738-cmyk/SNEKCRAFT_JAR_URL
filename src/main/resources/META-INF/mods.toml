@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="reticmod"
+version="1.0.0"
+displayName="Reticmod"
+authors="you"
+description='''Adds the reticulated python as an add-on for Snekcraft: big diamond-patterned constrictors with their own morphs, genetics, eggs and jungle spawns.'''
+
+[[dependencies.reticmod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.reticmod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.reticmod]]
+    modId="snekcraft"
+    mandatory=true
+    versionRange="[1.2,)"
+    ordering="AFTER"
+    side="BOTH"
