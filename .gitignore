@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/
+run-server/
+.idea/
+*.iml
+# Snekcraft is All Rights Reserved - do not publish it
+libs/*.jar
