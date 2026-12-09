@@ -5,11 +5,20 @@ import java.util.function.IntUnaryOperator;
 /** Morph + pattern genetics for the reticulated python. */
 public final class ReticGenetics {
     // color ids: 0 normal, 1 tiger, 2 albino, 3 golden child, 4 super tiger, 5 platinum,
-    //            6 anthrax, 7 sunfire, 8 motley, 9 lavender albino, 10 jaguar
+    //            6 anthrax, 7 sunfire, 8 motley, 9 lavender albino, 10 jaguar,
+    //            11 blond, 12 phantom, 13 mosaic, 14 ghost, 15 highway, 16 golden dream, 17 candy, 18 mocha,
+    //            19 caramel albino, 20 tiger albino, 21 copper, 22 pewter, 23 citrus, 24 nuclear tiger,
+    //            25 super motley, 26 genetic stripe, 27 lemon blast, 28 midnight, 29 cinnamon
     public static final String[] COLOR_NAMES = {"Normal", "Tiger", "Albino", "Golden Child", "Super Tiger", "Platinum",
-            "Anthrax", "Sunfire", "Motley", "Lavender Albino", "Jaguar"};
+            "Anthrax", "Sunfire", "Motley", "Lavender Albino", "Jaguar",
+            "Blond", "Phantom", "Mosaic", "Ghost", "Highway", "Golden Dream", "Candy", "Mocha",
+            "Caramel Albino", "Tiger Albino", "Copper", "Pewter", "Citrus", "Nuclear Tiger",
+            "Super Motley", "Genetic Stripe", "Lemon Blast", "Midnight", "Cinnamon"};
     public static final String[] COLOR_FILES = {"normal", "tiger", "albino", "golden_child", "super_tiger", "platinum",
-            "anthrax", "sunfire", "motley", "lavender_albino", "jaguar"};
+            "anthrax", "sunfire", "motley", "lavender_albino", "jaguar",
+            "blond", "phantom", "mosaic", "ghost", "highway", "golden_dream", "candy", "mocha",
+            "caramel_albino", "tiger_albino", "copper", "pewter", "citrus", "nuclear_tiger",
+            "super_motley", "genetic_stripe", "lemon_blast", "midnight", "cinnamon"};
     // pattern ids: 0 normal, 1 pied, 2 kalatoa (the dark, ringed-spot locality)
     public static final String[] PATTERN_NAMES = {"", "Pied ", "Kalatoa "};
     public static final String[] PATTERN_FILES = {"normal", "pied", "kalatoa"};
@@ -33,6 +42,25 @@ public final class ReticGenetics {
         if (is(a, b, 2, 5)) return 9;      // albino x platinum -> lavender albino
         if (is(a, b, 1, 6)) return 10;     // tiger x anthrax -> jaguar
         if (is(a, b, 0, 8)) return 8;      // normal x motley -> motley
+        if (is(a, b, 0, 3)) return 11;     // normal x golden child -> blond
+        if (is(a, b, 5, 6)) return 12;     // platinum x anthrax -> phantom
+        if (is(a, b, 8, 1)) return 13;     // motley x tiger -> mosaic
+        if (is(a, b, 5, 5)) return 14;     // platinum x platinum -> ghost
+        if (is(a, b, 1, 10)) return 15;    // tiger x jaguar -> highway
+        if (is(a, b, 3, 2)) return 16;     // golden child x albino -> golden dream
+        if (is(a, b, 2, 7)) return 17;     // albino x sunfire -> candy
+        if (is(a, b, 6, 0)) return 18;     // anthrax x normal -> mocha
+        if (is(a, b, 2, 0)) return 19;     // albino x normal -> caramel albino
+        if (is(a, b, 2, 1)) return 20;     // albino x tiger -> tiger albino
+        if (is(a, b, 7, 0)) return 21;     // sunfire x normal -> copper
+        if (is(a, b, 5, 0)) return 22;     // platinum x normal -> pewter
+        if (is(a, b, 11, 5)) return 23;    // blond x platinum -> citrus
+        if (is(a, b, 4, 7)) return 24;     // super tiger x sunfire -> nuclear tiger
+        if (is(a, b, 8, 8)) return 25;     // motley x motley -> super motley
+        if (is(a, b, 15, 0)) return 26;    // highway x normal -> genetic stripe
+        if (is(a, b, 11, 2)) return 27;    // blond x albino -> lemon blast
+        if (is(a, b, 6, 12)) return 28;    // anthrax x phantom -> midnight
+        if (is(a, b, 18, 7)) return 29;    // mocha x sunfire -> cinnamon
         return -1;
     }
 
@@ -71,20 +99,26 @@ public final class ReticGenetics {
         return rng.applyAsInt(2) == 0 ? a : b;
     }
 
+    // wild spawn weights, indexed by color id (sums to 100)
+    private static final int[] WILD_WEIGHTS = {
+            51, 8, 2, 4, 1, 2, 3, 2, 2, 1,     // normal, tiger, albino, golden child, super tiger, platinum, anthrax, sunfire, motley, lavender
+            2, 2, 1, 2, 1, 1, 1, 1, 2, 1,      // jaguar, blond, phantom, mosaic, ghost, highway, golden dream, candy, mocha, caramel
+            1, 1, 1, 1, 1, 1, 1, 1, 1, 1};     // tiger albino, copper, pewter, citrus, nuclear tiger, super motley, genetic stripe, lemon blast, midnight, cinnamon
+
     /** Weighted morph for wild spawns. */
     public static int wildColor(IntUnaryOperator rng) {
-        int r = rng.applyAsInt(100);
-        if (r < 66) return 0;
-        if (r < 75) return 1;
-        if (r < 80) return 3;
-        if (r < 84) return 6;
-        if (r < 87) return 8;
-        if (r < 89) return 10;
-        if (r < 91) return 2;
-        if (r < 93) return 7;
-        if (r < 95) return 5;
-        if (r < 97) return 9;
-        return 4;
+        int total = 0;
+        for (int w : WILD_WEIGHTS) {
+            total += w;
+        }
+        int r = rng.applyAsInt(total);
+        for (int i = 0; i < WILD_WEIGHTS.length; i++) {
+            r -= WILD_WEIGHTS[i];
+            if (r < 0) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     public static int wildPattern(IntUnaryOperator rng) {
