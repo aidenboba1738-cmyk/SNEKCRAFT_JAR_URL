@@ -1,0 +1,208 @@
+{
+  "variants": {
+    "eggs=1,hatch=0": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_0"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_0",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_0",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_0",
+        "y": 270
+      }
+    ],
+    "eggs=1,hatch=1": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_1"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_1",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_1",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_1",
+        "y": 270
+      }
+    ],
+    "eggs=1,hatch=2": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_2"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_2",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_2",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_1_2",
+        "y": 270
+      }
+    ],
+    "eggs=2,hatch=0": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_0"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_0",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_0",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_0",
+        "y": 270
+      }
+    ],
+    "eggs=2,hatch=1": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_1"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_1",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_1",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_1",
+        "y": 270
+      }
+    ],
+    "eggs=2,hatch=2": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_2"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_2",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_2",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_2_2",
+        "y": 270
+      }
+    ],
+    "eggs=3,hatch=0": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_0"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_0",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_0",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_0",
+        "y": 270
+      }
+    ],
+    "eggs=3,hatch=1": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_1"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_1",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_1",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_1",
+        "y": 270
+      }
+    ],
+    "eggs=3,hatch=2": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_2"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_2",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_2",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_3_2",
+        "y": 270
+      }
+    ],
+    "eggs=4,hatch=0": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_0"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_0",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_0",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_0",
+        "y": 270
+      }
+    ],
+    "eggs=4,hatch=1": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_1"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_1",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_1",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_1",
+        "y": 270
+      }
+    ],
+    "eggs=4,hatch=2": [
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_2"
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_2",
+        "y": 90
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_2",
+        "y": 180
+      },
+      {
+        "model": "reticmod:block/reticulated_python_egg_4_2",
+        "y": 270
+      }
+    ]
+  }
+}
