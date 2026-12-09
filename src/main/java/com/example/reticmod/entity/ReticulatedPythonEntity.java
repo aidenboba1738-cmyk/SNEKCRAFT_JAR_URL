@@ -116,7 +116,8 @@ public class ReticulatedPythonEntity extends SnakeBase {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, tag);
         int color = 0;
         int pattern = 0;
-        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION) {
+                if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION
+                || reason == MobSpawnType.SPAWN_EGG) {
             color = ReticGenetics.wildColor(this.random::nextInt);
             pattern = ReticGenetics.wildPattern(this.random::nextInt);
         }
