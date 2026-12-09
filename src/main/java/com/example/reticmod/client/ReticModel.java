@@ -26,6 +26,8 @@ public class ReticModel<T extends ReticulatedPythonEntity> extends HierarchicalM
 
     private static final int SEGMENTS = 26;
     private static final float SEG_LEN = 4.0F;
+    // head/neck pivot, in model pixels ahead of the entity origin (negative = forward)
+    private static final float HEAD_Z = -16.0F;
     // width / height of each segment, neck (0) to tail tip (25)
     private static final int[] W = {4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 6, 6, 5, 4, 4, 3, 3, 2, 2, 2};
     private static final int[] H = {3, 4, 5, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 2, 2};
@@ -52,7 +54,7 @@ public class ReticModel<T extends ReticulatedPythonEntity> extends HierarchicalM
 
         PartDefinition headDef = rootDef.addOrReplaceChild("head",
                 CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -4.0F, -6.0F, 6.0F, 4.0F, 6.0F),
-                PartPose.offset(0.0F, 24.0F, 0.0F));
+                PartPose.offset(0.0F, 24.0F, HEAD_Z));
 
         PartDefinition snoutDef = headDef.addOrReplaceChild("snout",
                 CubeListBuilder.create().texOffs(0, 12).addBox(-2.0F, -3.0F, -3.0F, 4.0F, 3.0F, 3.0F),
@@ -69,7 +71,7 @@ public class ReticModel<T extends ReticulatedPythonEntity> extends HierarchicalM
             prev = prev.addOrReplaceChild("seg" + i,
                     CubeListBuilder.create().texOffs(u, v)
                             .addBox(-W[i] / 2.0F, -H[i], 0.0F, W[i], H[i], SEG_LEN, new CubeDeformation(0.2F)),
-                    PartPose.offset(0.0F, i == 0 ? 24.0F : 0.0F, i == 0 ? 0.0F : SEG_LEN));
+                    PartPose.offset(0.0F, i == 0 ? 24.0F : 0.0F, i == 0 ? HEAD_Z : SEG_LEN));
         }
         return LayerDefinition.create(mesh, 128, 128);
     }
